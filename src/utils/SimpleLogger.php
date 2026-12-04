@@ -12,7 +12,7 @@ private static ?SimpleLogger $instance = null;
 private function __construct(string $filePath){
         $this->file = $filePath;
         if(!is_dir(dirname($filePath))){
-            mkdir(dirname($filePath), 0777, true);
+            mkdir(dirname($filePath), 0775, true);
         }
     }
 public function log(string $level, string $message, array $context = []): void{

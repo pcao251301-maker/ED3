@@ -12,7 +12,9 @@ BACKUP="/var/backups/ed3/$STAMP"
 mkdir -p "$BACKUP" "$TARGET"
 mariadb-dump miraculous_db > "$BACKUP/database.sql"
 tar -czf "$BACKUP/files.tar.gz" -C "$TARGET" .
-find "$SOURCE" -name '*.php' -not -path '*/.git/*' -exec php -l {} \; > "$BACKUP/php-lint.log"
+while IFS= read -r -d '' file; do
+    php -l "$file"
+done < <(find "$SOURCE" -name '*.php' -not -path '*/.git/*' -print0) > "$BACKUP/php-lint.log"
 rsync -a --exclude='.git' --exclude='config/database.local.php' --exclude='logs/' --exclude='tests/' "$SOURCE/" "$TARGET/"
 mariadb miraculous_db < "$SOURCE/database/migrations/004_u4.sql"
 chown -R poouser:www-data "$TARGET"

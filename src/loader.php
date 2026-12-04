@@ -1,27 +1,11 @@
 <?php
-require_once("./src/FrontController.php");
-require_once("./src/utils/SimpleLogger.php");
-require_once("./src/persistence/MyConnection.php");
-
-require_once("./src/persistence/entity/Season.php");
-require_once("./src/persistence/entity/Review.php");
-require_once("./src/persistence/entity/User.php");
-
-require_once("./src/persistence/repository/Repository.php");
-require_once("./src/persistence/repository/RepositorySeason.php");
-require_once("./src/persistence/repository/RepositoryReview.php");
-require_once("./src/persistence/repository/RepositoryUser.php");
-
-require_once("./src/controller/Contoller.php");
-require_once("./src/controller/ControllerSeason.php");
-require_once("./src/controller/ControllerReview.php");
-require_once("./src/controller/ControllerUser.php");
-
-$frontController = new FrontController();
-
-SimpleLogger::getInstance()->info("Se ha creado el logger con exito",[]);
-
-MyConnetion::getInstance()->connect();
-SimpleLogger::getInstance()->info("Se ha probado la conexión con exito",[]);
-
-?>
+require_once __DIR__.'/utils/Security.php';
+require_once __DIR__.'/utils/SimpleLogger.php';
+require_once __DIR__.'/persistence/Database.php';
+require_once __DIR__.'/persistence/entity/ModuleRecord.php';
+require_once __DIR__.'/persistence/repository/ModuleRepository.php';
+require_once __DIR__.'/controller/ModuleController.php';
+require_once __DIR__.'/controller/AuthController.php';
+require_once __DIR__.'/FrontController.php';
+$modules=require __DIR__.'/../config/modules.php';
+$frontController=new FrontController($modules);

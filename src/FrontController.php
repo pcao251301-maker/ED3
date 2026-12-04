@@ -1,80 +1,19 @@
 <?php
-class FrontController{
-    private $prefix;
-
-    public function __construct(){
-        $this->prefix = rtrim(dirname($_SERVER["SCRIPT_NAME"], 2), "/");
-    }
-    private function checkLogin():void{
-        if(!isset($_SESSION["login"])){
-            header("Location: {$this->prefix}/login");
-            exit;
-        }
-    }
-    public function getRoute(){
-        $route = str_replace($this->prefix,"", rawurldecode(parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH)));
-        switch($route){
-            case "/":
-                require_once("./view/home.php");
-                break;
-            case "/login":
-                ControllerUser::getInstance()->login();
-                break;
-            case "/logout":
-                ControllerUser::getInstance()->logout();
-                break;
-            case "/temporadas/main":
-                ControllerSeason::getInstance()->main();
-                break;
-            case "/temporadas/new":
-                $this->checkLogin();
-                ControllerSeason::getInstance()->new();
-                break;
-            case "/temporadas/edit":
-                $this->checkLogin();
-                ControllerSeason::getInstance()->edit();
-                break;
-            case "/temporadas/delete":
-                $this->checkLogin();
-                ControllerSeason::getInstance()->delete();
-                break;
-            case "/resenas/main":
-                $this->checkLogin();
-                ControllerReview::getInstance()->main();
-                break;
-            case "/resenas/new":
-                $this->checkLogin();
-                ControllerReview::getInstance()->new();
-                break;
-            case "/resenas/edit":
-                $this->checkLogin();
-                ControllerReview::getInstance()->edit();
-                break;
-            case "/resenas/delete":
-                $this->checkLogin();
-                ControllerReview::getInstance()->delete();
-                break;
-            case "/usuarios/main":
-                $this->checkLogin();
-                ControllerUser::getInstance()->main();
-                break;
-            case "/usuarios/new":
-                $this->checkLogin();
-                ControllerUser::getInstance()->new();
-                break;
-            case "/usuarios/edit":
-                $this->checkLogin();
-                ControllerUser::getInstance()->edit();
-                break;
-            case "/usuarios/delete":
-                $this->checkLogin();
-                ControllerUser::getInstance()->delete();
-                break;
-            default:
-                header("Location: {$this->prefix}/");
-                exit;
-        }
-    }
-
+final class FrontController
+{
+ public function __construct(private array $modules) {}
+ public function getRoute(): void {
+  $route=rtrim(parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH) ?? '/', '/') ?: '/';
+  if(!in_array($_SERVER['REQUEST_METHOD'],['GET','POST'],true)) { http_response_code(405); header('Allow: GET, POST'); throw new DomainException('Método no permitido.'); }
+  if($route==='/') { require __DIR__.'/../view/home.php'; return; }
+  if($route==='/login') { (new AuthController())->login(); return; }
+  if($route==='/logout') {
+   if($_SERVER['REQUEST_METHOD']!=='POST') { http_response_code(405); header('Allow: POST'); throw new DomainException('Usa el botón Cerrar sesión.'); }
+   Security::verify(); Security::logout(); header('Location: /',true,303); return;
+  }
+  if(!preg_match('#^/([a-z]+)/([a-z]+)$#',$route,$m) || !isset($this->modules[$m[1]])) { http_response_code(404); throw new DomainException('Página no encontrada.'); }
+  [$full,$slug,$action]=$m; $module=$this->modules[$slug];
+  if((!($module['public'] ?? false) || $action!=='main') && !isset($_SESSION['login'])) { header('Location: /login',true,303); return; }
+  (new ModuleController($slug,$module))->handle($action);
+ }
 }
-?>

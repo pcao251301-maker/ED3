@@ -38,3 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+document.getElementById('module-filter')?.addEventListener('input', (event) => {
+  const query = event.target.value.toLocaleLowerCase('es').trim();
+  document.querySelectorAll('#module-rows tr').forEach(row => {
+    row.hidden = !row.textContent.toLocaleLowerCase('es').includes(query);
+  });
+});

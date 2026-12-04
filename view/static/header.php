@@ -8,7 +8,7 @@
             <ul class="nav align-items-center">
                 <?php if(isset($_SESSION["login"])){ ?>
                     <li class="nav-item text-white-50 px-2"><i class="fa-solid fa-circle-user me-1"></i> <?=htmlspecialchars($_SESSION["userName"])?></li>
-                    <li class="nav-item"><a href="<?=$base?>/logout" class="btn btn-sm btn-outline-light ms-2"><i class="fa-solid fa-right-from-bracket me-1"></i> Cerrar sesión</a></li>
+                    <li class="nav-item"><form method="post" action="/logout"><?=csrfField()?><button class="btn btn-sm btn-outline-light ms-2" type="submit">Cerrar sesión</button></form></li>
                 <?php }else{ ?>
                     <li class="nav-item"><a href="<?=$base?>/login" class="btn btn-sm btn-primary ms-2"><i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar sesión</a></li>
                 <?php } ?>
@@ -16,3 +16,4 @@
         </nav>
     </div>
 </header>
+

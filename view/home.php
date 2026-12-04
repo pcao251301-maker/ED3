@@ -54,6 +54,12 @@
     </div>
 </section>
 
+<section class="py-5 bg-light" aria-labelledby="catalogo-heading"><div class="container">
+<h2 id="catalogo-heading" class="h3 text-center mb-4">Explora el universo Miraculous</h2>
+<div class="row g-4">
+<?php foreach(['personajes'=>['Personajes','Conoce sus identidades y su historia.','mask'],'episodios'=>['Episodios','Organiza los capítulos por temporada.','film'],'miraculous'=>['Miraculous','Descubre los kwamis, poderes y joyas.','gem']] as $slug=>$card): ?>
+<div class="col-md-4"><article class="card h-100 shadow-sm border-0 card-miraculous text-center"><div class="card-body p-4"><i class="fa-solid fa-<?=e($card[2])?> fs-2 text-primary mb-3" aria-hidden="true"></i><h3 class="h5"><?=e($card[0])?></h3><p><?=e($card[1])?></p><p class="small text-muted">Requiere iniciar sesión.</p><a class="btn btn-outline-primary" href="/<?=e($slug)?>/main">Ver <?=e(strtolower($card[0]))?></a></div></article></div>
+<?php endforeach ?></div></div></section>
 <section id="portada" class="py-5 bg-light border-top">
     <div class="container">
         <div class="row g-4 align-items-center">
@@ -68,9 +74,9 @@
                     <dt>Profesora</dt>
                     <dd>Nancy Zuñiga E.</dd>
                     <dt>Evidencia</dt>
-                    <dd>Evidencia de desempeño Unidad 3: Desarrollo de Back-end</dd>
+                    <dd>Evidencia de producto Unidad 4: Publicación de Aplicaciones Web</dd>
                 </dl>
-                <a href="https://github.com/andres25e0/ED3" target="_blank" rel="noopener" class="btn btn-dark"><i class="fa-brands fa-github me-1"></i> Repositorio en GitHub</a>
+                <a href="https://github.com/pcao251301-maker/ED3" target="_blank" rel="noopener" class="btn btn-dark"><i class="fa-brands fa-github me-1"></i> Repositorio en GitHub</a>
             </div>
             <div class="col-lg-7">
                 <div class="card shadow-sm border-0 card-miraculous">
@@ -94,3 +100,4 @@
         </div>
     </div>
 </section>
+

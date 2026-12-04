@@ -230,3 +230,6 @@ h2 {
 .display-none {
     display: none !important;
 }
+
+.module-cell { max-width: 24rem; min-width: 8rem; white-space: normal; overflow-wrap: anywhere; }
+.table th { white-space: nowrap; }

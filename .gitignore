@@ -1,1 +1,6 @@
 logs/*.log
+config/database.local.php
+.env
+.env.*
+!\.env.example
+*.zip
